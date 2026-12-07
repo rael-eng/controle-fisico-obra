@@ -1,0 +1,64 @@
+QUADRO DE RECURSOS (ITEM 2.1) x FUNCOES DO programa controle_obra.c
+===================================================================
+
+Tipo de dado / variavel
+- int: main, lerInteiroFaixa, diaDoCronograma, compararComPrevisto,
+  estatisticas, resumoPorDisciplina.
+- float: lerRealFaixa, pesoAtividade, percentualRealizado,
+  calcularAFG, compararComPrevisto.
+- char: lerSimNao.
+
+Constantes
+- #define: TOTAL_ATIVIDADES, PONTUACAO_TOTAL, TOTAL_DIAS_PREV,
+  TOLERANCIA_PP.
+
+Operadores
+- Aritmeticos: calcularAFG, compararComPrevisto, estatisticas,
+  resumoPorDisciplina, calculadoraDePontos.
+- Relacionais: lerInteiroFaixa, lerRealFaixa, estatisticas,
+  pontosPrevistosNoDia.
+- Logicos: lerInteiroFaixa, lerRealFaixa, lerSimNao,
+  pontosPrevistosNoDia.
+- math.h: fabs, fmin, ceil, floor, isfinite.
+
+Entrada e saida
+- scanf: lerInteiroFaixa, lerRealFaixa, lerSimNao.
+- printf: todas as funcoes, com formatos decimais e porcentagem.
+
+Funcoes e parametros
+- Mais de tres funcoes criadas.
+- Parametros por valor em lerInteiroFaixa, lerRealFaixa,
+  exibirNomeAtividade, disciplinaDaAtividade, diaDoCronograma e
+  pontosPrevistosNoDia.
+- Funcoes com retorno: lerInteiroFaixa, lerRealFaixa, lerSimNao,
+  disciplinaDaAtividade, calcularAFG, diaDoCronograma e
+  pontosPrevistosNoDia.
+
+Selecao
+- if simples: diaDoCronograma, cancelamento e verificacoes validas.
+- if-else: selecao do mes e situacoes do resultado.
+- if-else encadeada: disciplinaDaAtividade e classificacao estatistica.
+- switch-case: main, exibirNomeAtividade, resumoPorDisciplina e
+  calculadoraDePontos.
+
+Repeticao
+- while: validacao e busca no cronograma.
+- do-while: repeticao do menu ate opcao zero.
+- for: registro, listagem, calculo, estatisticas, resumo e demonstracao.
+
+Vetores
+- pesoAtividade[18]
+- percentualRealizado[18]
+- diaPrevisto[22]
+- pontosPrevistos[22]
+- demo[18]
+- pontosMaximos[5]
+- pontosObtidos[5]
+
+Menu
+- main delega todas as opcoes de 0 a 9 em switch-case.
+
+Validacao
+- Menu, datas, percentuais, quantidade e S/N.
+- Entradas nao numericas e fora de faixa solicitam nova leitura.
+- Percentuais nao podem diminuir em relacao ao valor acumulado.

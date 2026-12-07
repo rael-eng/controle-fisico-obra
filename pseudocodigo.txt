@@ -1,0 +1,176 @@
+PSEUDOCODIGO (PORTUGOL) - CONTROLE FISICO DE OBRA
+=================================================
+
+Constantes:
+- TOTAL_ATIVIDADES = 18
+- PONTUACAO_TOTAL = 250
+- TOTAL_DIAS_PREV = 22
+- TOLERANCIA_PP = 0.05
+
+Vetores:
+- pesoAtividade[18]
+- percentualRealizado[18]
+- diaPrevisto[22]
+- pontosPrevistos[22]
+
+1. Menu principal
+
+algoritmo "ControleFisicoDeObra"
+var opcao: inteiro
+inicio
+    escreva "CONTROLE FISICO DE OBRA"
+
+    repita
+        exibirMenu()
+        opcao <- lerInteiroFaixa(0, 9)
+
+        escolha opcao
+            caso 1: registrarUmaAtividade()
+            caso 2: registrarTodasAtividades()
+            caso 3: listarAtividades()
+            caso 4: exibirAFGRealizado()
+            caso 5: compararComPrevisto()
+            caso 6: estatisticas()
+            caso 7: resumoPorDisciplina()
+            caso 8: calculadoraDePontos()
+            caso 9: carregarDemonstracao()
+            caso 0: escreva "Encerrando o programa"
+        fimEscolha
+    ate opcao = 0
+fimAlgoritmo
+
+2. Validacao de inteiro
+
+funcao lerInteiroFaixa(minimo, maximo: inteiro): inteiro
+var valor: inteiro
+    leituraValida: logico
+inicio
+    leia(valor)
+    leituraValida <- (leitura numerica) E
+                     (valor >= minimo) E
+                     (valor <= maximo)
+
+    enquanto nao leituraValida faca
+        escreva "Entrada invalida!"
+        leia(valor)
+        leituraValida <- (leitura numerica) E
+                         (valor >= minimo) E
+                         (valor <= maximo)
+    fimEnquanto
+
+    retorne valor
+fimFuncao
+
+3. Calculo do AFG
+
+funcao calcularAFG(): real
+var i: inteiro
+    pontos: real
+inicio
+    pontos <- 0
+
+    para i de 0 ate TOTAL_ATIVIDADES - 1 faca
+        pontos <- pontos + pesoAtividade[i] * percentualRealizado[i] / 100
+    fimPara
+
+    retorne pontos
+fimFuncao
+
+4. Busca do previsto
+
+funcao diaDoCronograma(dia, mes: inteiro): inteiro
+inicio
+    se mes = 11 entao
+        retorne dia - 2
+    senao
+        retorne dia + 28
+    fimSe
+fimFuncao
+
+funcao pontosPrevistosNoDia(diaCronograma: inteiro): real
+var i: inteiro
+    pontos: real
+inicio
+    i <- 0
+    pontos <- 0
+
+    enquanto (i < TOTAL_DIAS_PREV) E
+             (diaPrevisto[i] <= diaCronograma) faca
+        pontos <- pontosPrevistos[i]
+        i <- i + 1
+    fimEnquanto
+
+    retorne pontos
+fimFuncao
+
+5. Comparacao realizado x previsto
+
+procedimento compararComPrevisto()
+var mes, dia, diaCrono: inteiro
+    pontosReal, pontosPrev, afgReal, afgPrev, desvio: real
+inicio
+    mes <- lerInteiroFaixa(11, 12)
+
+    se mes = 11 entao
+        dia <- lerInteiroFaixa(3, 30)
+    senao
+        dia <- lerInteiroFaixa(1, 7)
+    fimSe
+
+    diaCrono <- diaDoCronograma(dia, mes)
+    pontosPrev <- pontosPrevistosNoDia(diaCrono)
+    pontosReal <- calcularAFG()
+
+    afgPrev <- pontosPrev * 100 / PONTUACAO_TOTAL
+    afgReal <- pontosReal * 100 / PONTUACAO_TOTAL
+    desvio <- afgReal - afgPrev
+
+    escreva "AFG previsto", afgPrev
+    escreva "AFG realizado", afgReal
+    escreva "Desvio", desvio
+
+    se abs(desvio) < TOLERANCIA_PP entao
+        escreva "NO PRAZO"
+    senao se desvio > 0 entao
+        escreva "ADIANTADA"
+    senao
+        escreva "ATRASADA"
+    fimSe
+fimProcedimento
+
+6. Estatisticas
+
+procedimento estatisticas()
+var i, concluidas, naoIniciadas, indiceMaior, indiceMenor: inteiro
+    soma: real
+inicio
+    soma <- 0
+    concluidas <- 0
+    naoIniciadas <- 0
+    indiceMaior <- 0
+    indiceMenor <- 0
+
+    para i de 0 ate TOTAL_ATIVIDADES - 1 faca
+        soma <- soma + percentualRealizado[i]
+
+        se percentualRealizado[i] > percentualRealizado[indiceMaior] entao
+            indiceMaior <- i
+        fimSe
+
+        se percentualRealizado[i] < percentualRealizado[indiceMenor] entao
+            indiceMenor <- i
+        fimSe
+
+        se percentualRealizado[i] >= 100 entao
+            concluidas <- concluidas + 1
+        senao se percentualRealizado[i] <= 0 entao
+            naoIniciadas <- naoIniciadas + 1
+        fimSe
+    fimPara
+
+    escreva soma / TOTAL_ATIVIDADES
+    escreva indiceMaior
+    escreva indiceMenor
+    escreva concluidas
+    escreva naoIniciadas
+fimProcedimento
